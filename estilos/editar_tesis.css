@@ -1,0 +1,497 @@
+/* ================================================= */
+/* CSS PARA EDITAR TESIS - FORMATO MEJORADO          */
+/* ================================================= */
+
+:root {
+    --color-primary-light: #00bcd4;
+    --color-primary-main: #00897b;
+    --color-primary-dark: #004d40;
+    --color-text-dark: #212529;
+    --color-text-secondary: #6c757d;
+    --color-border: #dee2e6;
+    --color-success: #28a745;
+    --color-warning: #ffc107;
+    --color-danger: #dc3545;
+}
+
+/* ✅ Fondo oscuro con imagen */
+body {
+    background-image: url('../img/3.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--color-text-dark);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 0;
+}
+
+.main-content {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    padding: 2rem;
+    margin-bottom: 6rem;
+}
+
+/* ✅ Contenedor del título */
+.tesis-container {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    padding: 2rem;
+}
+
+/* ✅ Título en blanco con línea decorativa */
+.tesis-card h2 {
+    color: #ffffff !important;
+    text-align: center;
+    font-weight: 900;
+    margin-bottom: 2rem;
+    text-shadow: 0 4px 12px rgba(0,0,0,.65);
+}
+
+.tesis-card h2::after {
+    content: "";
+    width: 140px;
+    height: 4px;
+    background: var(--color-primary-light);
+    display: block;
+    margin: 10px auto 0 auto;
+    border-radius: 4px;
+}
+
+/* ✅ Contenedor principal */
+.unified-container-edit {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    margin-bottom: 8rem;
+}
+
+/* ✅ Layout de dos columnas */
+.edit-layout {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 0;
+}
+
+/* ✅ Sección de formulario */
+.form-section-edit {
+    padding: 2.5rem;
+    border-right: 1px solid var(--color-border);
+    background: #fafbfc;
+}
+
+/* ✅ Encabezados de sección */
+.section-header-edit {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+    border-bottom: 3px solid var(--color-primary-light);
+}
+
+.section-header-edit i {
+    font-size: 1.5rem;
+    color: var(--color-primary-main);
+}
+
+.section-header-edit h3 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+}
+
+/* ✅ Grupos de formulario */
+.form-group-edit {
+    margin-bottom: 1.5rem;
+}
+
+.form-label-edit {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--color-text-dark);
+    margin-bottom: 0.6rem;
+}
+
+.form-label-edit i {
+    color: var(--color-primary-main);
+    font-size: 1rem;
+}
+
+.form-label-edit.required::after {
+    content: "*";
+    color: var(--color-danger);
+    margin-left: 0.3rem;
+}
+
+/* ✅ Controles de formulario */
+.form-control-edit {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 2px solid var(--color-border);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.form-control-edit:focus {
+    outline: none;
+    border-color: var(--color-primary-light);
+    box-shadow: 0 0 0 4px rgba(0, 188, 212, 0.1);
+}
+
+.form-control-edit:disabled {
+    background: #f1f3f5;
+    color: var(--color-text-secondary);
+    cursor: not-allowed;
+}
+
+textarea.form-control-edit {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.6;
+}
+
+/* ✅ Grid de 2 columnas */
+.form-grid-edit {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+}
+
+/* ✅ Información del archivo actual */
+.current-file-info {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 0.8rem;
+    padding: 1rem;
+    background: #e8f5f3;
+    border-left: 4px solid var(--color-primary-main);
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.current-file-info i {
+    color: var(--color-primary-main);
+    font-size: 1.2rem;
+}
+
+.current-file-info span {
+    flex: 1;
+    color: var(--color-text-dark);
+}
+
+.btn-view-file {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary-main));
+    color: white !important;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px rgba(0, 137, 123, 0.3);
+}
+
+.btn-view-file:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 137, 123, 0.4);
+}
+
+/* ✅ Sección de vista previa */
+.preview-section-edit {
+    padding: 2.5rem;
+    background: white;
+}
+
+.preview-content-edit {
+    margin-top: 2rem;
+}
+
+/* ✅ Box de PDF */
+.pdf-preview-box {
+    border: 2px solid var(--color-border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1.5rem;
+}
+
+.pdf-preview-box embed {
+    border: none;
+    display: block;
+}
+
+/* ✅ Mensaje sin PDF */
+.no-pdf-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    background: #f8f9fa;
+    border: 2px dashed var(--color-border);
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+}
+
+.no-pdf-message i {
+    font-size: 3rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 1rem;
+}
+
+.no-pdf-message p {
+    color: var(--color-text-secondary);
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* ✅ Tarjetas de información */
+.info-cards-edit {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.info-card-edit {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: linear-gradient(135deg, #f8f9fa, #ffffff);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-primary-main);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.info-card-edit:hover {
+    box-shadow: 0 4px 12px rgba(0, 137, 123, 0.15);
+    transform: translateX(4px);
+}
+
+.info-card-edit i {
+    font-size: 1.5rem;
+    color: var(--color-primary-main);
+    min-width: 28px;
+}
+
+.info-card-edit > div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.info-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--color-text-secondary);
+}
+
+.info-value {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-text-dark);
+}
+
+/* ✅ Badges de estado */
+.badge-status {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-approved {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+}
+
+.status-pending {
+    background: linear-gradient(135deg, #ffc107, #ffab00);
+    color: #000;
+}
+
+.status-rejected {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+    color: white;
+}
+
+.status-review {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+}
+
+/* ✅ Footer de acciones */
+.action-footer-edit {
+    padding: 1.5rem 2.5rem;
+    background: #f8f9fa;
+    border-top: 1px solid var(--color-border);
+}
+
+.action-buttons-edit {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.btn-cancel-edit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.8rem;
+    background: white;
+    color: var(--color-text-dark) !important;
+    border: 2px solid var(--color-border);
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-cancel-edit:hover {
+    background: #f8f9fa;
+    border-color: var(--color-text-secondary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.btn-save-edit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 2rem;
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary-main));
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 137, 123, 0.4);
+}
+
+.btn-save-edit:hover {
+    background: linear-gradient(135deg, #00695c, #00bcd4);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 137, 123, 0.5);
+}
+
+.btn-save-edit:active,
+.btn-cancel-edit:active {
+    transform: translateY(0);
+}
+
+/* ✅ Responsive */
+@media (max-width: 1200px) {
+    .edit-layout {
+        grid-template-columns: 1fr 350px;
+    }
+}
+
+@media (max-width: 992px) {
+    .edit-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .form-section-edit {
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .form-grid-edit {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        padding: 1rem;
+    }
+
+    .page-header-edit {
+        padding: 1.5rem;
+    }
+
+    .header-title h1 {
+        font-size: 1.5rem;
+    }
+
+    .form-section-edit,
+    .preview-section-edit {
+        padding: 1.5rem;
+    }
+
+    .action-buttons-edit {
+        flex-direction: column;
+    }
+
+    .btn-cancel-edit,
+    .btn-save-edit {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ✅ Alertas de mensajes */
+.alert {
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    border-left: 4px solid;
+}
+
+.alert-success {
+    background: #d4edda;
+    border-left-color: var(--color-success);
+    color: #155724;
+}
+
+.alert-danger {
+    background: #f8d7da;
+    border-left-color: var(--color-danger);
+    color: #721c24;
+}

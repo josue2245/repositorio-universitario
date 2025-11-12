@@ -1,0 +1,209 @@
+/* ================================================= */
+/*  CSS PARA LISTA DE USUARIOS Y BUSCADOR            */
+/* ================================================= */
+
+:root {
+    --color-primary-light: #00bcd4;
+    --color-primary-main: #00897b;
+    --color-primary-dark: #004d40;
+    --color-text-dark: #212529;
+    --color-text-secondary: #495057;
+    --color-border-subtle: #dee2e6;
+    --color-background-hover: #eff7f7;
+    --color-danger-standard: #dc3545;
+    --role-admin: #00897b;
+    --role-editor: #43a047;
+    --role-investigador: #ffc107;
+    --role-default: #78909c;
+}
+
+/* --- Fondo con imagen --- */
+body {
+    background-image: url('../img/3.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    color: var(--color-text-dark);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 0;
+}
+
+.tesis-container {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    padding: 2rem;
+}
+
+/* ✅ Título en blanco */
+.tesis-card h2 {
+    color: #ffffff !important;
+    text-align: center;
+    font-weight: 900;
+    margin-bottom: 2rem;
+    text-shadow: 0 4px 12px rgba(0,0,0,.65);
+}
+.tesis-card h2::after {
+    content: "";
+    width: 140px;
+    height: 4px;
+    background: var(--color-primary-light);
+    display: block;
+    margin: 10px auto 0 auto;
+    border-radius: 4px;
+}
+
+/* ✅ Contenedor blanco para buscador + tabla */
+.white-container {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.7rem 2rem;
+    margin-bottom: 8rem; /* ✅ Mayor separación del footer */
+    border: 1px solid var(--color-border-subtle);
+    box-shadow: 0 10px 25px rgba(0,0,0,.18);
+}
+
+/* ✅ Buscador */
+.input-group-text {
+    background-color: var(--color-primary-main);
+    color: white;
+    border: none;
+}
+.form-control {
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-text-dark) !important;
+}
+.btn-buscar {
+    background: linear-gradient(45deg, var(--color-primary-dark), var(--color-primary-main));
+    border: none;
+    color: white;
+    height: 45px;
+    font-weight: 600;
+    padding: 0 1.4rem;
+    border-radius: 8px;
+    transition: .25s;
+    box-shadow: 0 3px 10px rgba(0,77,64,.45);
+}
+.btn-buscar:hover {
+    transform: translateY(-2px);
+}
+
+/* ✅ Tabla blanca */
+.tesis-list-container {
+    border-radius: 12px;
+    border: 1px solid var(--color-border-subtle);
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 6px 18px rgba(0,0,0,.15);
+}
+
+.tesis-list-header {
+    background: linear-gradient(90deg, var(--color-primary-dark), var(--color-primary-main));
+    color: white;
+    display: grid;
+    grid-template-columns: 6% 40% 18% 18% 18%;
+    padding: 0.9rem 1.3rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.tesis-list-item {
+    display: grid;
+    grid-template-columns: 6% 40% 18% 18% 18%;
+    padding: 1rem 1.3rem;
+    border-bottom: 1px solid var(--color-border-subtle);
+    background-color: #ffffff;
+    transition: .25s;
+}
+
+.tesis-list-item:hover {
+    background-color: var(--color-background-hover);
+}
+
+/* Acciones externas fuera de la tabla */
+.user-actions-external {
+    display: flex;
+    gap: 1rem;
+    transform: translateY(-2px);
+}
+
+/* Columnas */
+.col-user-id { 
+    font-weight: 700; 
+    color: var(--color-primary-dark);
+}
+
+.col-user-name small { 
+    color: var(--color-text-secondary);
+}
+
+.col-user-actions {
+    justify-content: end;
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Badges por rol */
+.badge {
+    padding: 6px 10px;
+    font-size: .8rem;
+    font-weight: bold;
+    border-radius: 6px;
+}
+.bg-primary { background-color: var(--role-admin) !important; }
+.bg-success { background-color: var(--role-editor) !important; }
+.bg-warning { background-color: var(--role-investigador) !important; color: black !important; }
+.bg-secondary { background-color: var(--role-default) !important; }
+
+/* Botones acción - Formato igual a Gestionar Tesis */
+.btn-action-list {
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin-left: 5px;
+    transition: .25s;
+    color: white !important;
+    font-size: .8rem;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.btn-warning { 
+    background: var(--color-primary-dark) !important;
+}
+
+.btn-danger { 
+    background: var(--color-danger-standard) !important;
+}
+
+.btn-action-list:hover {
+    transform: translateY(-1px);
+}
+
+/* ✅ Responsive - mejor visual móvil */
+@media(max-width:1024px) {
+    .tesis-list-header { display: none; }
+    .tesis-list-item { 
+        display: flex; 
+        flex-direction: column; 
+    }
+    .col-user-actions { 
+        justify-content: start; 
+        width: 100%; 
+        padding-top: 8px; 
+    }
+    .password-mask { display: none !important; }
+}

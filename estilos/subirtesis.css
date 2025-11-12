@@ -1,0 +1,309 @@
+/* ================================================= */
+/* === Estilos Unificados - Fondo Blanco (Teal) === */
+/* === Barra de Previsualización Superior === */
+/* ================================================= */
+
+/* --- Variables de Color (Mapeadas a Esquema Teal) --- */
+:root {
+    /* Colores Principales del Esquema Teal/Esmeralda */
+    --primary-color: #00bcd4;     /* Cian/Azul Claro Vibrante (Original: #667eea) */
+    --secondary-color: #00897b;   /* Teal Oscuro para gradientes (Original: #764ba2) */
+    
+    /* Variables Base */
+    --text-color: #212529;         /* Texto muy oscuro para legibilidad (Original: #2d3748) */
+    --border-color: #dee2e6;       /* Borde sutil (Original: #e2e8f0) */
+    --background-light: #f8fafc;   /* Fondo de elementos/campos (Original: #f8fafc) */
+    --shadow-color: rgba(0, 77, 64, 0.15); /* Sombra basada en el esquema Teal */
+
+    /* Colores Específicos del Esquema Teal */
+    --color-primary-dark-teal: #004d40; /* Verde Esmeralda Oscuro */
+    --color-danger-standard: #dc3545;  /* Rojo estándar para peligro */
+}
+
+/* --- Base General --- */
+* { 
+    font-family: 'Inter', sans-serif; 
+    box-sizing: border-box;
+}
+
+body {
+    /* Fondo con imagen institucional */
+    background-image: url('../img/3.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: var(--text-color);
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.55);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* --- Barra de Opciones (Sticky Header) --- */
+.options-bar {
+    position: sticky; top: 0; z-index: 50; display: flex; align-items: center; padding: .5rem 1rem;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px); 
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+}
+.options-bar .logout-btn-wrapper { margin-left: auto; }
+.options-bar .logout-btn { background: var(--color-danger-standard); color: #fff; border-color: #c0392b; }
+
+/* --- Contenido Principal --- */
+.main-content {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* --- Encabezado de Página (Título en blanco) --- */
+.page-header {
+    text-align: center;
+    color: #ffffff; 
+    margin-bottom: 2rem;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.65); 
+    position: relative;
+}
+.page-header h1 { 
+    font-weight: 900; 
+    color: #ffffff;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.65);
+}
+.page-header h1::after {
+    content: "";
+    width: 150px;
+    height: 4px;
+    background: var(--primary-color);
+    margin: 10px auto 0;
+    display: block;
+    border-radius: 5px;
+}
+.page-header p { 
+    opacity: 0.95;
+    color: #ffffff;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+/* --- Botón de Regreso --- */
+.back-button {
+    position: absolute; top: 50%; left: 0; transform: translateY(-50%);
+    background: var(--primary-color); color: #fff; border: none;
+    height: 44px; width: 44px; line-height: 44px; text-align: center;
+    border-radius: 50%; cursor: pointer; transition: all .3s ease;
+}
+.back-button:hover { background: var(--secondary-color); }
+
+/* --- Contenedor Unificado (La 'Tarjeta' del Formulario) --- */
+.unified-container {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.18);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    margin-bottom: 8rem; /* Separación del footer */
+    /* Se añade flex-direction: column para que el preview y el card-body se apilen */
+    display: flex;
+    flex-direction: column;
+}
+
+/* ------------------------------------------------------------- */
+/* --- Sección de Previsualización Superior (NUEVO) --- */
+/* ------------------------------------------------------------- */
+
+/* Contenedor para la sección superior */
+.top-preview-section {
+    padding: 2rem 2.5rem 0 2.5rem; /* El padding horizontal de card-body */
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; /* Espacio entre el título y el contenido */
+}
+/* Estilo del título para la barra superior */
+.top-preview-section .column-title {
+    margin-bottom: 0; /* Elimina el margen inferior del título */
+    border-bottom: none; /* Elimina la línea divisoria si está en la parte superior */
+    padding-bottom: 0.75rem;
+}
+/* Contenido de la previsualización */
+.preview-content {
+    background-color: var(--background-light);
+    border-radius: 12px;
+    padding: 1.5rem;
+    font-size: 0.95rem;
+    flex-grow: 1; 
+    margin-bottom: 2.5rem; /* Espacio antes de la sección de formulario */
+}
+.preview-item { margin-bottom: 0.5rem; }
+
+/* ------------------------------------------------------------- */
+/* --- Contenido del Formulario (Ajustado) --- */
+/* ------------------------------------------------------------- */
+
+/* Se ajusta card-body para que ahora solo contenga las columnas de formulario */
+.card-body {
+    /* Se elimina el display:grid principal para que no interfiera con la nueva estructura */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    padding: 0 2.5rem 2.5rem 2.5rem; /* Se ajusta el padding superior a 0, se mantiene el resto */
+}
+
+/* Se elimina la clase preview-column, ya que ahora está en la parte superior */
+.form-column {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Se oculta el título de la columna de formulario si está presente */
+.form-column .column-title {
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0.75rem;
+    color: var(--color-primary-dark-teal); 
+}
+
+/* --- Elementos de Formulario (Sin cambios) --- */
+.form-group { margin-bottom: 1.25rem; }
+.form-group-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+.form-group-grid .form-group { margin-bottom: 0; }
+.form-label { font-weight: 500; margin-bottom: 0.5rem; font-size: 0.9rem; display: block; }
+.form-label.required::after { content: ' *'; color: var(--color-danger-standard); }
+.form-control, .form-select {
+    width: 100%;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    background-color: var(--background-light);
+    transition: all .3s ease;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(0, 188, 212, .15);
+}
+textarea.form-control { resize: vertical; }
+
+.file-drop-zone {
+    border: 2px dashed var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    background: var(--background-light);
+    cursor: pointer;
+    transition: all .3s ease;
+}
+.file-drop-zone:hover { border-color: var(--primary-color); }
+.file-drop-zone .upload-icon { font-size: 2rem; color: var(--primary-color); margin-bottom: 0.5rem; }
+.file-drop-zone p { margin: 0; }
+.file-drop-zone input { display: none; }
+.file-info {
+    background: #e0f7fa; color: #006064; 
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    display: none; 
+}
+.form-help {
+    font-size: 0.8rem;
+    color: var(--color-text-secondary); 
+    margin-top: 0.5rem;
+}
+
+
+/* --- Footer (Barra de Progreso y Botones) --- */
+.card-footer {
+    background: var(--background-light);
+    border-top: 1px solid var(--border-color);
+    padding: 1.5rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.progress-container { flex-grow: 1; }
+.progress-bar-custom { height: 8px; background: var(--border-color); border-radius: 4px; overflow: hidden; }
+.progress-fill { 
+    height: 100%; 
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); 
+    border-radius: 4px; 
+}
+.progress-container span { font-size: 0.8rem; text-align: right; display: block; margin-top: 0.25rem; }
+
+.action-buttons { display: flex; gap: 1rem; }
+.btn { border-radius: 10px; padding: 0.75rem 1.5rem; font-weight: 600; border: none; transition: all .3s ease; }
+.btn-primary-custom { 
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); 
+    color: #fff; 
+}
+.btn-primary-custom:hover { 
+    transform: translateY(-2px); 
+    box-shadow: 0 7px 20px -5px rgba(0, 188, 212, .5); 
+}
+.btn-secondary-custom { background: #e2e8f0; color: var(--text-color); }
+.btn-secondary-custom:hover { background: #cbd5e0; }
+
+/* --- Responsive --- */
+@media (max-width: 992px) {
+    .top-preview-section { padding: 1.5rem 1.5rem 0 1.5rem; }
+    .preview-content { margin-bottom: 1.5rem; }
+    .card-body { 
+        grid-template-columns: 1fr; 
+        gap: 2rem; 
+        padding: 0 1.5rem 1.5rem 1.5rem; /* Ajuste para que solo haya padding abajo */
+    }
+    .card-footer { flex-direction: column; align-items: stretch; padding: 1.5rem; }
+    .main-content { padding: 1rem; }
+}
+@media (max-width: 576px) {
+    .form-group-grid { grid-template-columns: 1fr; }
+}
+
+/* --- Reglas específicas para la barra de progreso (Mantenidas) --- */
+.card-footer .progress-bar-custom { background: #e9ecef; border-radius:18px; padding:8px; border:1px solid rgba(0,0,0,0.06); overflow:hidden; height:auto; }
+.card-footer .progress-fill {
+    height:26px; border-radius:12px; width:0%; transition:width 600ms ease, box-shadow 300ms ease; display:block;
+    --p1: #d9534f; --p2: #c9302c; 
+    background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,0.12) 0 10px, rgba(255,255,255,0) 10px 20px), linear-gradient(90deg,var(--p1),var(--p2));
+    background-size: 40px 100%, 100% 100%;
+    background-position: 0 0, 0 0;
+    background-repeat: repeat, no-repeat;
+    box-shadow: 0 0 10px rgba(0,0,0,0.06) inset;
+}
+.card-footer .progress-fill.progress-danger { 
+    --p1: var(--color-danger-standard); 
+    --p2: #c82333; 
+    box-shadow: 0 0 12px rgba(220,53,69,0.28) !important; 
+}
+.card-footer .progress-fill.progress-warning { 
+    --p1: #00695c; 
+    --p2: var(--color-primary-dark-teal); 
+    box-shadow: 0 0 12px rgba(0, 77, 64, 0.28) !important; 
+}
+.card-footer .progress-fill.progress-success { 
+    --p1:#5cb85c; 
+    --p2:#449d44; 
+    box-shadow: 0 0 14px rgba(92,184,92,0.35) !important; 
+}
+@keyframes stripesMove { to { background-position: 40px 0, 0 0; } }
+.card-footer .progress-fill.progress-anim { animation: stripesMove 0.9s linear infinite !important; background-position: 0 0, 0 0; }
+.card-footer #progressText { display:block; text-align:center; margin-bottom:8px; font-weight:700; color:#333; text-shadow: none; }
+.card-footer .progress-text-danger { color: #9b2d2b; } 
+.card-footer .progress-text-warning { color: var(--color-primary-dark-teal); } 
+.card-footer .progress-text-success { color: #2b662b; }

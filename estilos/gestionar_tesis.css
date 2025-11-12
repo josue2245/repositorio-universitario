@@ -1,0 +1,250 @@
+/* ================================================= */
+/* CSS para Gestionar Tesis (Lista Detallada)        */
+/* Versión: Fondo oscuro + Contenedores Blancos      */
+/* ================================================= */
+
+:root {
+    --color-primary-light: #00bcd4;
+    --color-primary-dark: #004d40;
+    --color-text-dark: #212529;
+    --color-text-secondary: #495057;
+    --color-border-subtle: #dee2e6;
+    --color-background-hover: #eff7f7;
+    --color-danger-standard: #dc3545;
+    --color-white-opacity: rgba(255, 255, 255, 0.97);
+}
+
+/* ✅ Fondo con imagen y transparencia oscura */
+body {
+    background-image: url('../img/3.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    color: var(--color-text-dark);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    z-index: 0;
+}
+.tesis-container {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    padding: 2rem;
+}
+
+/* ✅ Título en blanco con acento */
+.tesis-card h2 {
+    color: #fff !important;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 2rem;
+    text-shadow: 0 4px 12px rgba(0,0,0,.65);
+}
+.tesis-card h2::after {
+    content: "";
+    width: 150px;
+    height: 4px;
+    background: var(--color-primary-light);
+    margin: 10px auto 0;
+    display: block;
+    border-radius: 5px;
+}
+
+/* ✅ CONTENEDOR BLANCO: Buscador + Lista */
+.white-container {
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 1.7rem 2rem;
+    margin-bottom: 8rem; /* ✅ Mayor separación del footer */
+    border: 1px solid var(--color-border-subtle);
+    box-shadow: 0 10px 25px rgba(0,0,0,.18);
+}
+
+/* ✅ Buscador */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--color-primary-light);
+    box-shadow: 0 0 0 .2rem rgba(0,188,212,.35);
+}
+.btn-buscar {
+    background: linear-gradient(45deg, var(--color-primary-dark), var(--color-primary-light));
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    height: 45px;
+    transition: .25s;
+    box-shadow: 0 4px 15px rgba(0,77,64,.45);
+}
+.btn-buscar:hover {
+    transform: translateY(-2px);
+}
+
+/* ✅ TABLA BLANCA */
+.tesis-list-container {
+    background: #ffffff;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,.15);
+}
+
+/* Encabezado */
+.tesis-list-header {
+    background: linear-gradient(90deg, var(--color-primary-dark), var(--color-primary-light));
+    color: white;
+    font-weight: 700;
+    padding: 1rem 1.3rem;
+    display: flex;
+    align-items: center;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.tesis-list-header > div {
+    color: white !important;
+}
+
+/* Filas */
+.tesis-list-item {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--color-border-subtle);
+    padding: 1.2rem 1.3rem;
+    display: flex;
+    align-items: center;
+    transition: .25s;
+}
+.tesis-list-item:hover {
+    background-color: var(--color-background-hover);
+    box-shadow: 0 2px 8px rgba(0, 137, 123, 0.1);
+}
+.tesis-list-item:last-child {
+    border-bottom: none;
+}
+
+/* ✅ Columnas - Anchos Mejorados */
+.col-item-id {
+    width: 6%;
+    min-width: 50px;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.col-item-title {
+    width: 22%;
+    min-width: 180px;
+    color: var(--color-text-dark);
+    font-weight: 600;
+    padding-right: 1rem;
+}
+
+.col-item-author {
+    width: 16%;
+    min-width: 140px;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    padding-right: 1rem;
+}
+
+.col-item-summary {
+    width: 23%;
+    min-width: 170px;
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    padding-right: 1rem;
+}
+
+.col-item-date {
+    width: 12%;
+    min-width: 100px;
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    padding-right: 1rem;
+}
+
+.col-item-status {
+    width: 11%;
+    min-width: 100px;
+    text-align: center;
+    padding-right: 1rem;
+}
+
+.col-item-actions {
+    width: 10%;
+    min-width: 90px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+/* ✅ Badges */
+.badge {
+    padding: .45em .65em;
+    border-radius: 6px;
+    font-weight: 700;
+    color: white !important;
+}
+.bg-success { background-color: #43a047 !important; }
+.bg-warning { background-color: #00897b !important; }
+.bg-danger { background-color: var(--color-danger-standard) !important; }
+.bg-primary { background-color: var(--color-primary-light) !important; }
+.bg-secondary { background-color: #78909c !important; }
+
+/* ✅ Botones de acción */
+.btn-action-list {
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin-left: 5px;
+    transition: .25s;
+    color: white !important;
+    font-size: .8rem;
+}
+.btn-warning {
+    background: var(--color-primary-dark);
+}
+.btn-danger {
+    background: var(--color-danger-standard);
+}
+.btn-action-list:hover {
+    transform: translateY(-1px);
+}
+
+/* ✅ Responsive */
+@media(max-width:1024px) {
+    .tesis-list-header { display: none; }
+    .tesis-list-item {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+    .col-item-id, 
+    .col-item-title, 
+    .col-item-author, 
+    .col-item-summary, 
+    .col-item-status,
+    .col-item-actions {
+        width: 100%;
+        min-width: 100%;
+        margin-bottom: 8px;
+        text-align: left;
+    }
+    .col-item-actions {
+        justify-content: flex-start;
+    }
+}

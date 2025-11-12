@@ -1,0 +1,75 @@
+# Archivos de configuración sensibles
+config/connect_db.php
+config/mail.php
+config/ai.php
+
+# Dependencias de Composer
+vendor/
+composer.lock
+
+# Archivos subidos por usuarios
+uploads/tesis/*
+uploads/imagenes_tesis/*
+!uploads/tesis/.gitkeep
+!uploads/imagenes_tesis/.gitkeep
+
+# Archivos temporales de PHP
+*.tmp
+*.temp
+
+# Logs
+*.log
+logs/
+
+# Cache
+cache/
+tmp/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Archivos de Windows
+*.lnk
+
+# Archivos de backup
+*.bak
+*.backup
+*.old
+
+# Archivos de presentación temporal
+PRESENTACION_PROYECTO.html
+GUIA_POWERPOINT.html
+PRESENTACION_POWERPOINT.md
+
+# Base de datos temporal
+*.sql.backup
+db_backup/
+
+# Variables de entorno
+.env
+.env.local
+.env.production
+
+# Archivos específicos del servidor
+.htaccess.backup
+robots.txt.backup
+
+# Certificados SSL
+*.pem
+*.key
+*.crt
+
+# Archivos de migración temporal
+migrations/temp/
+scripts/temp/
+
+# Archivos de configuración específicos del servidor
+config/server_config.php

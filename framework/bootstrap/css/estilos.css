@@ -1,0 +1,43 @@
+*{
+    margin: 0;
+    padding:0;
+    box-sizing: border-box;
+}
+.form-register {
+    width: 400px;
+    background: #a1a2a3;
+    padding: 30px;
+    margin: auto;
+    margin-top: 100px;
+    border-radius: 4px;
+    font-family: 'Calibri';
+    color: white;
+    box-shadow: 7px 13px 37px rgb(189, 181, 181);
+    border-radius: 5px;
+}
+.form-registrer h4{
+    font-size: 22px;
+    margin-bottom: 20px;
+
+ }
+ .form-control{
+    width: 100%;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    border: 1px solid #a1a2a3;
+    font-family:'Calibri' ;
+    font-size: 18px;
+    }
+
+    .btn {
+        margin-top: 10px;
+        width: 100%;
+        background-color: #767879;
+        padding: 15px 25px;
+        color: #ffffff;
+        text-align: center;
+        border-radius: 10px;
+        border: 0px;
+        
+    }

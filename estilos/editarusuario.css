@@ -1,0 +1,303 @@
+/* ================================================= */
+/* CSS para Editar Usuario - Estilo Sistema          */
+/* Versión: Fondo oscuro + Contenedor Blanco         */
+/* ================================================= */
+
+:root {
+    --color-primary-light: #00bcd4;
+    --color-primary-main: #00897b;
+    --color-primary-dark: #004d40;
+    --color-text-dark: #212529;
+    --color-text-secondary: #495057;
+    --color-border-subtle: #dee2e6;
+    --color-background-hover: #eff7f7;
+    --color-danger-standard: #dc3545;
+    --color-white-opacity: rgba(255, 255, 255, 0.97);
+}
+
+/* ✅ Fondo con imagen y transparencia oscura */
+body {
+    background-image: url('../img/3.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    color: var(--color-text-dark);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ✅ Contenedor principal con flex */
+.edit-container {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    padding: 2rem;
+    padding-top: 6rem;
+}
+
+/* ✅ Tarjeta blanca del formulario */
+.editar-card {
+    background: var(--color-white-opacity);
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    max-width: 900px;
+    margin: 0 auto 8rem auto;
+    position: relative;
+}
+
+/* ✅ Título con icono */
+.card-title-icon {
+    color: var(--color-primary-dark);
+    font-weight: 900;
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.card-title-icon i {
+    color: var(--color-primary-main);
+    font-size: 1.5rem;
+}
+
+/* ✅ Labels del formulario */
+.form-label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--color-text-dark);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-label i {
+    color: var(--color-primary-main);
+}
+
+/* ✅ Controles del formulario */
+.form-control, .form-select {
+    border: 2px solid var(--color-border-subtle);
+    border-radius: 8px;
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+    width: 100%;
+    font-size: 0.95rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--color-primary-main);
+    box-shadow: 0 0 0 0.2rem rgba(0, 137, 123, 0.25);
+    outline: none;
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    background-color: #f8f9fa;
+    cursor: not-allowed;
+}
+
+/* ✅ Texto pequeño de ayuda */
+.form-text {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    margin-top: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+/* ✅ Botones personalizados */
+.btn-primary-custom {
+    background: linear-gradient(45deg, var(--color-primary-dark), var(--color-primary-main));
+    border: none;
+    border-radius: 8px;
+    padding: 12px 30px;
+    color: white !important;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 77, 64, 0.4);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary-custom:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 77, 64, 0.6);
+    color: white !important;
+}
+
+.btn-secondary-custom {
+    background: linear-gradient(45deg, #6c757d, #5a6268);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 30px;
+    color: white !important;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-secondary-custom:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(108, 117, 125, 0.5);
+    color: white !important;
+    background: linear-gradient(45deg, #5a6268, #545b62);
+}
+
+/* ✅ Alerts */
+.alert {
+    border-radius: 8px;
+    border: none;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border-left: 4px solid #28a745;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-left: 4px solid #dc3545;
+}
+
+/* ✅ Grid del formulario */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -0.75rem;
+    margin-left: -0.75rem;
+}
+
+.col-md-6, .col-md-12, .col-12 {
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+}
+
+.col-md-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+}
+
+.col-md-12, .col-12 {
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+.g-4 > * {
+    margin-bottom: 1.5rem;
+}
+
+/* ✅ Utilidades */
+.text-center {
+    text-align: center;
+}
+
+.text-end {
+    text-align: right;
+}
+
+.d-flex {
+    display: flex;
+}
+
+.justify-content-end {
+    justify-content: flex-end;
+}
+
+.gap-3 {
+    gap: 1rem;
+}
+
+.pt-3 {
+    padding-top: 1rem;
+}
+
+.mb-4 {
+    margin-bottom: 1.5rem;
+}
+
+.me-1 {
+    margin-right: 0.25rem;
+}
+
+.me-2 {
+    margin-right: 0.5rem;
+}
+
+/* ✅ Responsive */
+@media (max-width: 768px) {
+    .editar-card {
+        padding: 1.5rem;
+        margin: 0 1rem 8rem 1rem;
+    }
+
+    .col-md-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .card-title-icon {
+        font-size: 1.5rem;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .btn-primary-custom,
+    .btn-secondary-custom {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .justify-content-end {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 0;
+    }
+
+    .edit-container {
+        padding: 1rem;
+    }
+
+    .editar-card {
+        padding: 1rem;
+        margin: 0 0.5rem 8rem 0.5rem;
+    }
+
+    .card-title-icon {
+        font-size: 1.25rem;
+    }
+}

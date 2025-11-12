@@ -1,0 +1,1024 @@
+﻿/* ========================================================= */
+/* VARIABLES Y ESTILOS BASE */
+/* ========================================================= */
+:root {
+    /* Colores Institucionales: Esmeralda y Acento */
+    --color-institucional-base: #004d40; 
+    --color-institucional-claro: #00897b; 
+    --color-acento: #ffb300; 
+    --color-texto-claro: #ffffff; 
+    --color-texto-principal: #e0e0e0; 
+    --color-enlace-hover-bg: rgba(0, 137, 123, 0.2); 
+    --color-borde-transparente: rgba(255, 255, 255, 0.35); 
+    --fuente-principal: 'Inter', sans-serif;
+
+    /* Nuevo color para la "tarjeta" negra principal */
+    --color-tarjeta-negra: rgba(26, 26, 26, 0.85);
+    --sombra-tarjeta: 0 4px 15px rgba(0, 0, 0, 0.8);
+    --radio-borde-tarjeta: 15px;
+
+    /* NUEVO: Color secundario sutil para detalles */
+    --color-secundario-detalles: #ADD8E6; /* Azul claro suave (LightBlue) */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--fuente-principal);
+    color: var(--color-texto-principal); 
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    text-decoration: none;
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+/* ========================================================= */
+/* ENCABEZADO PRINCIPAL Y FONDO (El fondo se mantiene aquí) */
+/* ========================================================= */
+.main-header {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-institucional-base); 
+    background-image: 
+        linear-gradient(135deg, var(--color-institucional-base) 0%, var(--color-institucional-claro) 100%);
+    padding: 1rem 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+
+/* ========================================================= */
+/* ENCABEZADO ESPECIAL PARA PÁGINA DE INICIO - ESTRUCTURA LIMPIA */
+/* ========================================================= */
+.header-inicio-especial {
+    background: linear-gradient(135deg, var(--color-institucional-base) 0%, var(--color-institucional-claro) 50%, #00bcd4 100%);
+    padding: 1.5rem 0;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.header-inicio-especial::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+    pointer-events: none;
+    animation: headerFloat 10s ease-in-out infinite;
+}
+
+@keyframes headerFloat {
+    0%, 100% { transform: translateY(0px); opacity: 0.7; }
+    50% { transform: translateY(-3px); opacity: 1; }
+}
+
+.header-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.05);
+    pointer-events: none;
+}
+
+.header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* ========================================================= */
+/* FILA SUPERIOR DEL ENCABEZADO */
+/* ========================================================= */
+.header-top-row {
+    display: grid;
+    grid-template-columns: 300px 1fr 300px;
+    gap: 2rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+/* SECCIÓN DEL LOGO */
+.header-logo-section {
+    display: flex;
+    align-items: center;
+}
+
+.logo-inicio {
+    display: flex !important;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: var(--color-texto-claro);
+    transition: all 0.3s ease;
+}
+
+.logo-inicio:hover {
+    transform: translateY(-2px);
+}
+
+.logo-icon {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--color-texto-claro);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.logo-inicio:hover .logo-icon {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-texto-claro);
+    line-height: 1.2;
+}
+
+.logo-subtitle {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 400;
+}
+
+/* SECCIÓN DE BÚSQUEDA */
+.header-search-section {
+    display: flex;
+    justify-content: center;
+}
+
+.search-container {
+    width: 100%;
+    max-width: 500px;
+}
+
+.search-form {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 25px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+}
+
+.search-input-group {
+    display: flex;
+    align-items: center;
+}
+
+.search-icon {
+    padding: 0 1rem;
+    color: var(--color-institucional-claro);
+    font-size: 1rem;
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 12px 8px;
+    font-size: 0.9rem;
+    background: transparent;
+    color: #333;
+}
+
+.search-input::placeholder {
+    color: #666;
+}
+
+.search-select {
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 8px 12px;
+    color: #666;
+    font-size: 0.8rem;
+    border-left: 1px solid rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+}
+
+.search-btn {
+    background: var(--color-institucional-claro);
+    border: none;
+    padding: 12px 20px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.search-btn:hover {
+    background: var(--color-institucional-base);
+}
+
+/* SECCIÓN DE ACCIONES */
+.header-actions-section {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.user-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px 12px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.user-name {
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.action-btn {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-decoration: none;
+    color: white;
+}
+
+.action-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+    color: white;
+}
+
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #ff4757;
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.btn-auth {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 8px 16px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-login {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-login:hover {
+    background: rgba(255, 255, 255, 0.25);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-register {
+    background: var(--color-acento);
+    color: white;
+    border: 1px solid var(--color-acento);
+}
+
+.btn-register:hover {
+    background: #e6a100;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* ========================================================= */
+/* FILA INFERIOR DEL ENCABEZADO */
+/* ========================================================= */
+.header-bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.stats-section {
+    display: flex;
+    gap: 2rem;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.85rem;
+}
+
+.stat-item i {
+    color: var(--color-acento);
+    font-size: 1rem;
+}
+
+.stat-number {
+    font-weight: 600;
+    color: white;
+}
+
+.stat-label {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 0.85rem;
+    padding: 8px 12px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+}
+
+/* ========================================================= */
+/* RESPONSIVE DESIGN */
+/* ========================================================= */
+@media (max-width: 1200px) {
+    .header-top-row {
+        grid-template-columns: 250px 1fr 250px;
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .header-top-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .header-search-section {
+        order: 2;
+    }
+    
+    .header-actions-section {
+        order: 3;
+        justify-content: center;
+    }
+    
+    .header-bottom-row {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .stats-section {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-container {
+        padding: 0 0.5rem;
+    }
+    
+    .logo-text {
+        display: none;
+    }
+    
+    .user-info .user-name {
+        display: none;
+    }
+    
+    .stats-section {
+        gap: 0.75rem;
+    }
+    
+    .nav-links {
+        gap: 0.75rem;
+    }
+    
+    .nav-link span {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .search-input-group {
+        flex-direction: column;
+    }
+    
+    .search-select {
+        width: 100%;
+        border-left: none;
+        border-top: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    
+    .search-btn {
+        width: 100%;
+        border-radius: 0;
+    }
+    
+    .auth-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .btn-auth {
+        justify-content: center;
+    }
+}
+
+.main-header {
+    padding: 30px 0 20px; 
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5); 
+    width: 100%;
+    z-index: 1000;
+}
+
+/* Fondo de Imagen y Overlay (::before) */
+.main-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    
+    /* Fondo de Imagen */
+    background-image: url('../img/3.png');
+    background-size: cover; 
+    background-position: center center;
+    background-repeat: no-repeat;
+    
+    /* Capa de Oscurecimiento MÁS FUERTE para mejor contraste */
+    background-color: rgba(0, 0, 0, 0.85); 
+    opacity: 1; 
+}
+
+/* Patrón de Puntos Animado (::after) */
+.main-header::after {
+    content: '';
+    position: absolute;
+    top: -55%;
+    left: -55%;
+    width: 210%;
+    height: 210%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="heroPattern" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1" fill="white" opacity="0.06"/></pattern></defs><rect width="100" height="100" fill="url(%23heroPattern)"/></svg>');
+    animation: heroPatternFloat 18s ease-in-out infinite; 
+    pointer-events: none;
+    mix-blend-mode: overlay;
+    z-index: 1; 
+}
+
+@keyframes heroPatternFloat { 
+    0%,100% { 
+        transform: translate(0,0) rotate(0deg) scale(1);
+    } 
+    50% { 
+        transform: translate(-18px,14px) rotate(180deg) scale(1.02);
+    } 
+}
+
+/* ========================================================= */
+/* CONTENEDOR DE LA ÚNICA TARJETA NEGRA (header-container) */
+/* ========================================================= */
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 25px 15px; 
+    
+    background-color: var(--color-tarjeta-negra); 
+    border-radius: var(--radio-borde-tarjeta); 
+    box-shadow: var(--sombra-tarjeta);
+    border: 1px solid var(--color-borde-transparente); 
+    
+    display: flex;
+    flex-wrap: wrap; 
+    align-items: center;
+    justify-content: space-between;
+    position: relative; 
+    z-index: 10;
+}
+
+/* ✅ 1. TÍTULO/LOGO (Repositorio) - BLANCO LIMPIO */
+.header-logo {
+    display: flex;
+    align-items: center;
+    color: #ffffff !important; /* Blanco puro */
+    font-size: 2.4rem; 
+    font-weight: 800;
+    letter-spacing: 0.8px; 
+    margin-bottom: 10px;
+    font-family: 'Inter', sans-serif !important;
+    /* ELIMINADO: text-shadow */
+}
+
+.header-logo a {
+    color: #ffffff !important;
+    font-family: 'Inter', sans-serif !important;
+    text-decoration: none !important;
+}
+
+.header-logo i {
+    font-size: 1.5em; 
+    margin-right: 15px; 
+    color: #ffffff !important; /* Blanco puro */
+    /* ELIMINADO: filter: drop-shadow */
+}
+
+/* Acciones y Botón Móvil */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* ✅ 2. BOTÓN MÓVIL (ícono hamburguesa) - BLANCO LIMPIO */
+.mobile-menu-toggle {
+    background: none;
+    border: none;
+    color: #ffffff !important; 
+    font-size: 1.8rem; 
+    cursor: pointer;
+    display: block; 
+    transition: color 0.3s ease; /* Transición para el nuevo color secundario */
+}
+
+.mobile-menu-toggle:hover {
+    color: var(--color-secundario-detalles) !important; /* Hover con el nuevo color */
+}
+
+.mobile-menu-toggle i {
+    color: #ffffff !important; /* Blanco puro */
+}
+
+/* Botón de Iniciar Sesión (CTA) */
+.login-button {
+    background-color: var(--color-acento); 
+    color: var(--color-institucional-base); 
+    padding: 10px 22px; 
+    border-radius: 25px; 
+    font-weight: 700;
+    font-size: 1.05rem; 
+    border: none;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease; /* Para una interacción más suave */
+}
+
+.login-button:hover {
+    background-color: var(--color-institucional-claro); 
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* ========================================================= */
+/* BARRA DE NAVEGACIÓN (NAV) - BLANCO LIMPIO Y DETALLES */
+/* ========================================================= */
+.main-nav {
+    width: 100%; 
+    order: 3; 
+    border-top: 1px solid var(--color-borde-transparente); 
+    padding-top: 8px; 
+    /* DETALLE ADICIONAL: Pequeña separación y sombra interna sutil */
+    margin-top: 10px;
+    padding-bottom: 5px; /* Un poco de padding en la parte inferior para la lista */
+    box-shadow: inset 0 1px 5px rgba(0, 0, 0, 0.2);
+    border-radius: 0 0 calc(var(--radio-borde-tarjeta) - 5px) calc(var(--radio-borde-tarjeta) - 5px); /* Bordes inferiores redondeados para armonizar */
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column; 
+    transition: max-height 0.4s ease-in-out, opacity 0.4s ease;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    padding: 0;
+}
+
+.main-nav.active ul {
+    max-height: 500px; 
+    opacity: 1;
+}
+
+/* ✅ 3. ENLACES DE NAVEGACIÓN (Móvil y Escritorio) - BLANCO LIMPIO Y HOVER */
+.main-nav li a {
+    display: block;
+    padding: 14px 18px; 
+    color: #ffffff !important; /* Blanco puro */
+    font-weight: 500;
+    font-size: 1rem;
+    transition: background-color 0.3s ease, color 0.3s ease; /* Transiciones para el hover */
+    /* ELIMINADO: text-shadow */
+}
+
+.main-nav li a span {
+    color: #ffffff !important; /* Blanco puro */
+    /* ELIMINADO: text-shadow */
+}
+
+.main-nav li:last-child a {
+    border-bottom: none;
+}
+
+.main-nav li a:hover {
+    background-color: rgba(var(--color-secundario-detalles), 0.15); /* Hover con transparencia del nuevo color */
+    color: var(--color-secundario-detalles) !important; /* El color del texto cambia */
+}
+
+.main-nav li a:hover span {
+    color: var(--color-secundario-detalles) !important;
+}
+
+.main-nav li a i {
+    margin-right: 12px;
+    color: #ffffff !important; /* Blanco puro */
+    /* ELIMINADO: filter: drop-shadow */
+}
+.main-nav li a:hover i {
+    color: var(--color-institucional-claro) !important;
+}
+
+/* ========================================================= */
+/* BADGE DE NOTIFICACIÓN */
+/* ========================================================= */
+.notification-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff5252, #f44336);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.2em 0.5em;
+    border-radius: 10px;
+    margin-left: 0.5rem;
+    min-width: 20px;
+    text-align: center;
+    animation: pulse-notification 2s ease-in-out infinite;
+    box-shadow: 0 2px 8px rgba(255, 82, 82, 0.4);
+}
+
+@keyframes pulse-notification {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 2px 8px rgba(255, 82, 82, 0.4);
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 4px 12px rgba(255, 82, 82, 0.6);
+    }
+}
+
+.main-nav li a:hover .notification-badge {
+    background: linear-gradient(135deg, #ff6b6b, #ff5252);
+    animation: pulse-notification 1s ease-in-out infinite;
+}
+
+/* ========================================================= */
+/* MENÚ DE USUARIO DESPLEGABLE - BLANCO LIMPIO Y DETALLES */
+/* ========================================================= */
+.user-menu {
+    position: relative;
+    cursor: pointer;
+}
+
+/* ✅ 4. BOTÓN DE USUARIO - BLANCO LIMPIO */
+.user-menu-toggle {
+    background: rgba(255, 255, 255, 0.2); /* Fondo sutil dentro de la tarjeta */
+    border: 1px solid var(--color-borde-transparente);
+    border-radius: 30px; 
+    padding: 8px 16px; 
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff !important; 
+    font-weight: 600;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ✅ 5. TEXTO DEL NOMBRE DE USUARIO - BLANCO LIMPIO */
+.user-menu-toggle span {
+    color: #ffffff !important; /* Blanco puro */
+    /* ELIMINADO: text-shadow */
+}
+
+.user-menu-toggle:hover,
+.user-menu.active .user-menu-toggle {
+    background-color: rgba(var(--color-secundario-detalles), 0.3); /* Un poco más claro al pasar el ratón con el nuevo color */
+    border-color: var(--color-secundario-detalles); /* Borde con el nuevo color */
+    color: var(--color-secundario-detalles) !important; /* Texto también cambia al nuevo color */
+}
+.user-menu-toggle:hover span, .user-menu.active .user-menu-toggle span {
+    color: var(--color-secundario-detalles) !important;
+}
+
+
+.user-menu-toggle i.fa-user-circle {
+    font-size: 1.8rem; 
+    color: #ffffff !important; /* Blanco puro */
+    /* ELIMINADO: filter: drop-shadow */
+}
+.user-menu-toggle:hover i.fa-user-circle, .user-menu.active .user-menu-toggle i.fa-user-circle {
+    color: var(--color-secundario-detalles) !important; /* Ícono también cambia al nuevo color */
+}
+
+/* Submenú de usuario - Fondo mucho más oscuro */
+.user-submenu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 10px; 
+    background-image: url('../img/3.png');
+    background-size: cover;
+    background-position: center;
+    background-color: rgba(0, 0, 0, 0.96); /* Mucho más oscuro: 0.96 */
+    border: 1px solid var(--color-borde-transparente);
+    border-radius: 10px; 
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+    list-style: none;
+    padding: 10px 0; 
+    min-width: 220px; 
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    z-index: 100;
+    backdrop-filter: blur(12px); /* Mayor blur para más contraste */
+}
+
+/* Mostrar submenú cuando el usuario hace clic */
+.user-menu.active .user-submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* ✅ 6. ENLACES DEL SUBMENÚ (Mi Perfil, Cerrar Sesión) - BLANCO LIMPIO Y HOVER */
+.user-submenu li a {
+    display: block;
+    padding: 14px 20px; 
+    color: #ffffff !important; /* Blanco puro */
+    white-space: nowrap;
+    border-bottom: none;
+    font-weight: 500;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.user-submenu li a span {
+    color: #ffffff !important; /* Blanco puro */
+}
+
+.user-submenu li a:hover {
+    background-color: rgba(var(--color-secundario-detalles), 0.2); /* Hover con el nuevo color */
+    color: var(--color-secundario-detalles) !important; /* Texto también cambia al nuevo color */
+    backdrop-filter: blur(5px);
+}
+
+.user-submenu li a:hover span {
+    color: var(--color-secundario-detalles) !important;
+}
+
+.user-submenu li a i {
+    color: #ffffff !important; /* Blanco puro */
+    margin-right: 12px;
+    /* ELIMINADO: filter: drop-shadow */
+}
+.user-submenu li a:hover i {
+    color: var(--color-secundario-detalles) !important; /* Ícono también cambia */
+}
+
+/* ========================================================= */
+/* MEDIA QUERY PARA ESCRITORIO (≥ 768px) */
+/* ========================================================= */
+@media (min-width: 768px) {
+    .header-container {
+        display: grid;
+        grid-template-columns: 1fr auto; 
+        grid-template-rows: auto auto; 
+        gap: 0 20px; 
+        padding: 20px 30px; 
+    }
+
+    .header-logo {
+        grid-row: 1 / 2;
+        grid-column: 1 / 2;
+        margin-bottom: 0;
+        font-size: 2.6rem; 
+    }
+
+    .header-actions {
+        grid-row: 1 / 2;
+        grid-column: 2 / 3;
+    }
+
+    /* Colocamos la barra de navegación debajo del logo */
+    .main-nav {
+        grid-row: 2 / 3; 
+        grid-column: 1 / 3; 
+        padding-top: 15px; 
+        margin-bottom: -5px; 
+        border-top: 1px solid var(--color-borde-transparente); 
+        box-shadow: inset 0 1px 5px rgba(0, 0, 0, 0.2); /* Sombra interna para el efecto 3D sutil */
+        border-radius: 0 0 var(--radio-borde-tarjeta) var(--radio-borde-tarjeta); /* Bordes inferiores redondeados */
+    }
+
+    .mobile-menu-toggle {
+        display: none;
+    }
+
+    /* Barra de Navegación en Desktop */
+    .main-nav ul {
+        flex-direction: row; 
+        justify-content: flex-start;
+        max-height: none; 
+        opacity: 1;
+        gap: 10px; 
+    }
+
+    .main-nav li a {
+        padding: 10px 18px; 
+        border-bottom: none;
+        border-radius: 8px; 
+        background-color: transparent;
+        color: #ffffff !important; 
+        font-weight: 600; 
+        font-size: 1.05rem; 
+    }
+
+    .main-nav li a span {
+        color: #ffffff !important; 
+    }
+
+    .main-nav li a:hover {
+        background-color: rgba(var(--color-secundario-detalles), 0.15); /* Hover con el nuevo color */
+        color: var(--color-secundario-detalles) !important;
+    }
+
+    .main-nav li a:hover span {
+        color: var(--color-institucional-claro) !important;
+    }
+
+    /* Badge de notificación en desktop */
+    .notification-badge {
+        position: relative;
+        top: -2px;
+    }
+}
+
+/* ========================================================= */
+/* FORZAR BLANCO EN TODOS LOS TEXTOS DEL HEADER (ACTUALIZADO) */
+/* ========================================================= */
+/* Eliminamos los text-shadow y drop-shadow de las propiedades generales */
+
+.main-header,
+.main-header *:not(i):not(.login-button) {
+    color: #ffffff !important;
+}
+
+.main-header a,
+.main-header a *:not(i) {
+    color: #ffffff !important;
+}
+
+/* Íconos también en blanco puro por defecto */
+.main-header i {
+    color: #ffffff !important;
+    /* ELIMINADO: filter: drop-shadow */
+}
+
+/* Al hacer hover, cambia al color secundario para los enlaces y sus spans/iconos */
+.main-header a:hover,
+.main-header a:hover span,
+.main-header a:hover i {
+    color: var(--color-secundario-detalles) !important;
+    /* ELIMINADO: text-shadow y filter: drop-shadow en hover */
+}
+
+/* ========================================================= */
+/* BADGE DE NOTIFICACIONES */
+/* ========================================================= */
+.notification-badge {
+    background: linear-gradient(135deg, #00bcd4, #00897b);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.2rem 0.5rem;
+    border-radius: 10px;
+    margin-left: 0.5rem;
+    display: inline-block;
+    min-width: 1.5rem;
+    text-align: center;
+    line-height: 1;
+    box-shadow: 0 2px 8px rgba(0, 188, 212, 0.4);
+    animation: pulse-notification 2s infinite;
+}
+
+@keyframes pulse-notification {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 2px 8px rgba(0, 188, 212, 0.4);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 4px 12px rgba(0, 188, 212, 0.6);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 2px 8px rgba(0, 188, 212, 0.4);
+    }
+}
+
+/* Efecto especial en hover para el enlace con notificación */
+.main-nav a:hover .notification-badge {
+    background: linear-gradient(135deg, #26c6da, #00bcd4);
+    transform: scale(1.1);
+}

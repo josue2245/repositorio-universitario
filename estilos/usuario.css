@@ -1,0 +1,166 @@
+/* Estilo global del body */
+body {
+    /* Define la fuente principal y alternativas */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    
+    /* Elimina márgenes y rellenos predeterminados */
+    margin: 0;
+    padding: 0;
+    
+    /* Establece un fondo institucional con imagen */
+    background: linear-gradient(120deg, #e0f2f1 0%, #00bcd4 100%);
+    background-image: url('../img/3.png');
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: overlay;
+    background-attachment: fixed;
+    
+    /* Configura el body como un contenedor flexbox para centrar el contenido */
+    display: flex;
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center; /* Centra verticalmente */
+    min-height: 100vh; /* Altura del body igual a la altura de la ventana gráfica */
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Estilo del contenedor principal */
+.container {
+    /* Establece un color de fondo semitransparente */
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    
+    /* Añade relleno interno */
+    padding: 2rem;
+    
+    /* Redondea las esquinas del contenedor */
+    border-radius: 10px;
+    
+    position: relative;
+    z-index: 1;
+    
+    /* Aplica una sombra sutil al contenedor */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    
+    /* Define un ancho máximo para el contenedor */
+    max-width: 500px;
+    
+    /* Asegura que el contenedor ocupe todo el ancho disponible */
+    width: 100%;
+}
+
+/* Estilo de los encabezados h4 */
+h4 {
+    /* Define el tamaño de la fuente */
+    font-size: 1.5rem;
+    
+    /* Establece el color del texto */
+    color: #444;
+    
+    /* Añade un margen inferior */
+    margin-bottom: 1rem;
+}
+
+/* Estilo de las etiquetas de formulario */
+.form-label {
+    /* Aplica negrita al texto */
+    font-weight: bold;
+    
+    /* Establece el color del texto */
+    color: #333;
+}
+
+/* Estilo de los campos de formulario */
+.form-control {
+    /* Define el ancho del campo de formulario */
+    width: 100%;
+    
+    /* Añade relleno interno */
+    padding: 0.5rem;
+    
+    /* Añade un margen inferior entre campos de formulario */
+    margin-bottom: 1rem;
+    
+    /* Establece un borde sólido */
+    border: 1px solid #ddd;
+    
+    /* Redondea las esquinas del campo de formulario */
+    border-radius: 5px;
+    
+    /* Define el tamaño de la fuente */
+    font-size: 1rem;
+    
+    /* Establece el color de fondo del campo de formulario */
+    background: #fff;
+}
+
+/* Estilo del texto del placeholder en los campos de formulario */
+.form-control::placeholder {
+    /* Define el color del texto del placeholder */
+    color: #999; /* Placeholder color */
+}
+
+/* Estilo de los botones */
+.btn {
+    /* Define el color de fondo del botón */
+    background-color: #616161;
+    
+    /* Establece el color del texto del botón */
+    color: #fff;
+    
+    /* Elimina el borde predeterminado */
+    border: none;
+    
+    /* Añade relleno interno al botón */
+    padding: 0.5rem 1rem;
+    
+    /* Redondea las esquinas del botón */
+    border-radius: 5px;
+    
+    /* Cambia el cursor al pasar sobre el botón */
+    cursor: pointer;
+    
+    /* Define el tamaño de la fuente del botón */
+    font-size: 1rem;
+    
+    /* Aplica una transición suave al color de fondo */
+    transition: background-color 0.3s;
+}
+
+/* Estilo del botón al pasar el cursor sobre él */
+.btn:hover {
+    /* Cambia el color de fondo del botón en estado hover */
+    background-color: #800080;
+}
+
+/* Estilo de los párrafos */
+p {
+    /* Define el color del texto del párrafo */
+    color: blue;
+    
+    /* Establece el tamaño de la fuente */
+    font-size: 0.9rem;
+}
+
+/* Estilo de las líneas horizontales */
+hr {
+    /* Elimina el borde predeterminado */
+    border: none;
+    
+    /* Define la altura de la línea horizontal */
+    height: 1px;
+    
+    /* Establece el color de fondo de la línea horizontal */
+    background: #ddd;
+    
+    /* Añade un margen arriba y abajo de la línea horizontal */
+    margin: 1.5rem 0;
+}
